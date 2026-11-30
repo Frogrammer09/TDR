@@ -1,10 +1,9 @@
-#WEB
 
+import streamlit as st
 from functions import (initialize, new_profile, give_song, puntua,
                        print_data, get_spotify_link, get_embed_link,
                        new_genre_preferences)
 
-import streamlit as st
 import base64
 import os
 import streamlit.components.v1 as components
@@ -16,24 +15,16 @@ st.set_page_config(
     layout="centered"
 )
 
-
 import streamlit.components.v1 as components
 
 #Funció que s'executa unicament el primer cop que es visita la web,
 #No cada cop que l'usuari interactua
-import functions
-
 @st.cache_resource
 def carregar():
-    functions.initialize()
+    initialize()
     return True
 
 carregar()
-
-# Si la caché dice "ya cargado" pero el módulo no tiene los datos, recargamos
-if not hasattr(functions, "df_norm"):
-    functions.initialize()
-
 
 
 # Carpeta donde está guardado este archivo app.py
@@ -50,7 +41,6 @@ ruta_fons = os.path.join(CARPETA_APP, "fondo.png")
 # FUNCIÓN PARA PONER LA IMAGEN DE FONDO
 # ==================================================
 
-
 def posar_fons(ruta_imatge):
     """
     Carga una imagen como fondo de la aplicación.
@@ -58,23 +48,15 @@ def posar_fons(ruta_imatge):
     en lugar de detener el programa.
     """
 
-
     if not os.path.isfile(ruta_imatge):
         st.warning(
             f"No s'ha trobat la imatge de fons: {ruta_imatge}"
         )
         return
 
-
     try:
         with open(ruta_imatge, "rb") as imatge:
             contingut = imatge.read()
-
-
-        imatge_base64 = base64.b64encode(
-            contingut
-        ).decode("utf-8")
-
 
         # Detectar el formato real de la imagen
         if contingut.startswith(b"\x89PNG\r\n\x1a\n"):
@@ -84,6 +66,9 @@ def posar_fons(ruta_imatge):
         else:
             format_imatge = "jpeg"
 
+        imatge_base64 = base64.b64encode(
+            contingut
+        ).decode("utf-8")
 
         css = f"""
         <style>
@@ -99,9 +84,7 @@ def posar_fons(ruta_imatge):
         </style>
         """
 
-
         st.markdown(css, unsafe_allow_html=True)
-
 
     except OSError as error:
         st.warning(
@@ -112,7 +95,6 @@ def posar_fons(ruta_imatge):
 # Posar totes les lletres en blanc
 st.markdown("""
 <style>
-
 
 /* Textos en blanc, amb una mica d'ombra perquè es llegeixin sobre el fons */
 .stApp h1,
@@ -127,7 +109,6 @@ st.markdown("""
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
-
 /* Botons amb fons ple */
 .stButton button,
 .stLinkButton a {
@@ -139,20 +120,17 @@ st.markdown("""
     text-shadow: none !important;
 }
 
-
 .stButton button p,
 .stLinkButton a p {
     color: #000000 !important;
     text-shadow: none !important;
 }
 
-
 .stButton button:hover,
 .stLinkButton a:hover {
     background-color: #1ED760 !important;
     color: #000000 !important;
 }
-
 
 /* Botó desactivat (Finalitzar abans de 20 cançons) */
 .stButton button:disabled {
@@ -163,7 +141,6 @@ st.markdown("""
     color: #B3B3B3 !important;
 }
 
-
 /* Barra de puntuar: targeta amb el color de l'embed de Spotify */
 .stSlider {
     background-color: #282828;
@@ -171,18 +148,14 @@ st.markdown("""
     border-radius: 12px;
 }
 
-
 /* Camp de text */
 .stTextInput input {
     color: #FFFFFF !important;
     background-color: rgba(0, 0, 0, 0.45) !important;
 }
 
-
 </style>
 """, unsafe_allow_html=True)
-
-
 
 
 # Aplicar el fondo
@@ -195,50 +168,44 @@ if "pantalla" not in st.session_state:
 
 
 st.title("Recomanador de cançons amb Machine Learning​")
+st.markdown("<h3 style='text-align:center;'>Descobreix el teu gust musical en minuts i valora la teva experiència</h3>", unsafe_allow_html=True)
 
 
 # PANTALLA 1: INICIO
 if st.session_state.pantalla == "inici":
 
-    st.markdown("<h3 style='text-align:center;'>Descobreix el teu gust musical en minuts i valora la teva experiència</h3>", unsafe_allow_html=True)
-
     # Centrar el botó
     col1, col2, col3 = st.columns([1, 2, 1])
-
 
     with col2:
         st.write("")
         st.write("")
-
 
         with st.expander("Com funciona?"):
             st.write(" 1. El programa et mostrarà una cançó aleatòria.")
             st.write(" 2. Puntua la cançó.")
             st.write(" 3. Descobreix noves cançons al teu gust!")
             st.write(" 4. Fes un formulari de 2min per dir-nos com t'ha anat.")
-            st.write("")  
+            st.write("")
+            
         # Espai per centrar el botó
         st.markdown(
             "<h5 style='text-align:center;'>Durada aprox. 10 minuts</h5>",
             unsafe_allow_html=True
         )
 
-
         if st.button("Començar", use_container_width=True):
             st.session_state.pantalla = "crear o accedir a l'usuari"
             st.rerun()
 
 
-
 # PANTALLA 2: REGISTRAR-SE
 elif st.session_state.pantalla == "crear o accedir a l'usuari":
 
+    st.write("")
+    st.write("")
 
-    st.write("")
-    st.write("")
-   
     nom_usuari = st.text_input("Introdueix el teu nom: (Aquesta dada no es guarda)")
-
 
     if st.button("Començar"):
         if nom_usuari.strip() == "":
@@ -249,11 +216,9 @@ elif st.session_state.pantalla == "crear o accedir a l'usuari":
             st.session_state.perfil = new_profile()
             st.session_state.genre_preferences = new_genre_preferences()
 
-
             #Creem un nou diccionari de cançons vistes = 0
             st.session_state.vistes = set()
             st.session_state.num_songs = 0
-
 
             st.session_state.canco_actual = give_song(
                 st.session_state.perfil,
@@ -261,41 +226,32 @@ elif st.session_state.pantalla == "crear o accedir a l'usuari":
                 st.session_state.genre_preferences
             )
 
-
             # Marquem la cançó com a vista immediatament
             if st.session_state.canco_actual is not None:
                 st.session_state.vistes.add(
                     st.session_state.canco_actual
                 )
 
-
             st.session_state.pantalla = "Puntua"
             st.rerun()
-
-
 
 
 # PANTALLA 3: PUNTUAR
 elif st.session_state.pantalla == "Puntua":
     idx = st.session_state.canco_actual
 
-
     st.write(f"Benvingut/da, {st.session_state.nombre} 👋")
     st.caption(f"Cançons valorades: {st.session_state.num_songs}")
 
-
     #Crea un iframe amb la can
     components.iframe(get_embed_link(idx), height=152)
-
 
     with st.expander("No es reprodueix?"):
         st.write("Per si de cas, asegura't de prémer el botó del triangle.")
         st.write("Si encara no surt res, aquest és l'enllaç de la cançó mostrada (Spotify):", get_spotify_link(idx))
         st.write("Si el problema persisteix, si us plau, refresca pàgina.")
 
-
     rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
-    st.write("Encara que no coneixis la cançó, valora segons les vibres que et doni!")
 
     if st.button("Enviar valoració"):
         st.session_state.perfil = puntua(
@@ -305,9 +261,7 @@ elif st.session_state.pantalla == "Puntua":
             st.session_state.genre_preferences
         )
 
-
         st.session_state.num_songs += 1
-
 
         # Busquem una cançó que encara no s'hagi mostrat
         st.session_state.canco_actual = give_song(
@@ -316,20 +270,15 @@ elif st.session_state.pantalla == "Puntua":
             st.session_state.genre_preferences
         )
 
-
         # La marquem com a vista immediatament
         if st.session_state.canco_actual is not None:
             st.session_state.vistes.add(
                 st.session_state.canco_actual
             )
-
-
         else:
             st.session_state.pantalla = "finalitzar"
 
-
         st.rerun()
-
 
     if st.button("Finalitzar", disabled=(st.session_state.num_songs < 20)):
         st.session_state.pantalla = "finalitzar"
@@ -338,19 +287,13 @@ elif st.session_state.pantalla == "Puntua":
 
 # PANTALLA 4: IMPRIMIR LES DADES I FORMULARI
 
-
 elif st.session_state.pantalla =="finalitzar":
     st.title("Gràcies per la teva col·laboració!")
 
-    st.write("Aquí tens 10 recomanacions segons els teus gustos:")
-   
-    with st.expander("Veure resultats"):
+    with st.expander("Veure les teves dades"):
         st.dataframe(print_data(st.session_state.perfil), use_container_width=True)
 
-    st.write("IMPORTANT!!! No oblidis fer el formulari per fer-nos saber com t'ha anat (només 2min)")
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
             st.link_button("​El nostre formulari​", "https://forms.gle/h35tvjKxsFXRteHz9")
-   
-
 
