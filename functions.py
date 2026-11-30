@@ -23,6 +23,36 @@ def initialize():
         'rock'
     ]
 
+    # Artistas que queremos excluir
+    artistas_excluidos = {
+        'gajendra verma',
+        'ap dhillon',
+        'mitraz',
+        'chani nattan',
+        'inderpal moga',
+        'pav dharia',
+        'gurinder gill',
+        'diljit dosanjh',
+        'badshah',
+        'nikhita gandhi',
+        'ankit tiwari',
+        'sachet tandon',
+        'harrdy sandhu',
+        'sidhu moose wala',
+        'armaan malik',
+        'vishal mishra'
+    }
+
+    # Eliminamos canciones de esos artistas
+    df = df[
+        ~df['artists'].fillna('').str.lower().str.split(';').apply(
+            lambda artistas: any(
+                artista.strip() in artistas_excluidos
+                for artista in artistas
+            )
+        )
+    ].copy()
+
 
     df = df[df['track_genre'].isin(allowed_genres)].copy()
 
