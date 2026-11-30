@@ -21,13 +21,18 @@ import streamlit.components.v1 as components
 
 #Funció que s'executa unicament el primer cop que es visita la web,
 #No cada cop que l'usuari interactua
+import functions
+
 @st.cache_resource
-def carregar(version):
-    initialize()
+def carregar():
+    functions.initialize()
     return True
 
-carregar("v2")
+carregar()
 
+# Si la caché dice "ya cargado" pero el módulo no tiene los datos, recargamos
+if not hasattr(functions, "df_norm"):
+    functions.initialize()
 
 
 
