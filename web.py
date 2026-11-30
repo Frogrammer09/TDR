@@ -294,8 +294,7 @@ elif st.session_state.pantalla == "Puntua":
         st.write("Si el problema persisteix, si us plau, refresca pàgina.")
 
 
-    # rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
-    rating = st.feedback("stars")
+    rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
     st.write("Encara que no coneixis la cançó, valora segons les vibres que et doni!")
 
     if st.button("Enviar valoració"):
@@ -342,11 +341,13 @@ elif st.session_state.pantalla == "Puntua":
 
 elif st.session_state.pantalla =="finalitzar":
     st.title("Gràcies per la teva col·laboració!")
+
+    st.write("Aquí tens 10 recomanacions segons els teus gustos:")
    
-    with st.expander("Veure les teves dades"):
+    with st.expander("Veure resultats"):
         st.dataframe(print_data(st.session_state.perfil), use_container_width=True)
 
-
+    st.write("IMPORTANT!!! No oblidis fer el formulari per fer-nos saber com t'ha anat (només 2min)")
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
             st.link_button("​El nostre formulari​", "https://forms.gle/h35tvjKxsFXRteHz9")

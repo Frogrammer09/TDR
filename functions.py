@@ -114,7 +114,8 @@ def initialize():
 
 
 def new_profile():
-    return df_norm[features].sample(1).values[0].tolist()
+    base = df_norm[features].sample(1).values[0].tolist()
+    return {g: list(base) for g in new_genre_preferences()}
 
 
 
@@ -123,38 +124,32 @@ def give_song(profile, viewed, genre_preferences):
     if len(viewed) >= len(df):
         return None
 
-    distances, indices = nbrs.kneighbors(
-        np.array(profile).reshape(1, -1),
-        n_neighbors=len(df)
-    )
-    distances, indices = distances[0], indices[0]
+    # Géneros que aún tienen canciones sin ver
+    no_vistes = df.index.difference(list(viewed))
+    disponibles = set(df.loc[no_vistes, 'track_genre'])
 
-    # Traiem les cançons ja vistes
-    mask = ~np.isin(indices, list(viewed))
-    indices, distances = indices[mask], distances[mask]
-    if len(indices) == 0:
+    generes = [g for g in genre_preferences if g in disponibles]
+    if not generes:
         return None
-
-    generes_cand = df.loc[indices, 'track_genre'].values
-
-    
-    # Triem un gènere combinant preferències i exploració
-    generes = [g for g in genre_preferences if g in set(generes_cand)]
 
     pesos = np.array([genre_preferences[g] for g in generes])
     pesos = np.clip(pesos, 0.05, 0.95)
-
-    # 50% preferències de l'usuari i 50% exploració
     probabilitats = (
         0.5 * (pesos / pesos.sum())
         + 0.5 * (np.ones(len(generes)) / len(generes))
     )
-
     genere = np.random.choice(generes, p=probabilitats)
 
-    # Dins del gènere, una de les 10 més properes
-    sel = np.where(generes_cand == genere)[0][:10]
-    return int(indices[np.random.choice(sel)])
+    # KNN usando el perfil de ESE género
+    distances, indices = nbrs.kneighbors(
+        np.array(profile[genere]).reshape(1, -1),
+        n_neighbors=len(df)
+    )
+    indices = indices[0]
+
+    mask = (~np.isin(indices, list(viewed))) & (df.loc[indices, 'track_genre'].values == genere)
+    candidatas = indices[mask][:10]   # las 10 más cercanas de ese género
+    return int(np.random.choice(candidatas))
 
 
 
@@ -171,37 +166,28 @@ def new_genre_preferences():
 
 
 
+
 def puntua(profile, rating, song_idx, genre_preferences):
-
-
     song_vector = df_norm.loc[song_idx, features].values
-    user_vector = np.array(profile)
+    genre = df.loc[song_idx, 'track_genre']
 
-
-    # Actualitzem el perfil musical
     weight = (rating - 3) / 2
     lr = 0.4 if weight > 0 else 0.15
 
-    user_vector = user_vector + lr * weight * (
-        song_vector - user_vector
-    )
-
-    # Actualitzem la preferència pel gènere
-    genre = df.loc[song_idx, 'track_genre']
-    step = 0.25
+    user_vector = np.array(profile[genre])
+    user_vector = user_vector + lr * weight * (song_vector - user_vector)
+    profile[genre] = np.clip(user_vector, 0, 1).tolist()
 
     genre_preferences[genre] = float(
-        np.clip(genre_preferences[genre] + step * weight, 0, 1)
+        np.clip(genre_preferences[genre] + 0.25 * weight, 0, 1)
     )
-
-    return np.clip(user_vector, 0, 1).tolist()
-
-
+    return profile
 
 
 def print_data(profile):
-    #Agafem les 10 cançons més properes
-    distances, indices = nbrs.kneighbors(np.array(profile).reshape(1, -1), n_neighbors=10)
+    # Perfil global = media de los perfiles por género
+    perfil_global = np.mean(list(profile.values()), axis=0)
+    distances, indices = nbrs.kneighbors(perfil_global.reshape(1, -1), n_neighbors=10)
     files = []
     for i, idx in enumerate(indices[0]):
         files.append({
