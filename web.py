@@ -195,11 +195,12 @@ if "pantalla" not in st.session_state:
 
 
 st.title("Recomanador de cançons amb Machine Learning​")
-st.markdown("<h3 style='text-align:center;'>Descobreix el teu gust musical en minuts i valora la teva experiència</h3>", unsafe_allow_html=True)
+
 
 # PANTALLA 1: INICIO
 if st.session_state.pantalla == "inici":
 
+    st.markdown("<h3 style='text-align:center;'>Descobreix el teu gust musical en minuts i valora la teva experiència</h3>", unsafe_allow_html=True)
 
     # Centrar el botó
     col1, col2, col3 = st.columns([1, 2, 1])
@@ -226,11 +227,6 @@ if st.session_state.pantalla == "inici":
         if st.button("Començar", use_container_width=True):
             st.session_state.pantalla = "crear o accedir a l'usuari"
             st.rerun()
-
-
-
-
-
 
 
 
@@ -298,8 +294,9 @@ elif st.session_state.pantalla == "Puntua":
         st.write("Si el problema persisteix, si us plau, refresca pàgina.")
 
 
-    rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
-
+    # rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
+    rating = st.feedback("stars")
+    st.write("Encara que no coneixis la cançó, valora segons les vibres que et doni!")
 
     if st.button("Enviar valoració"):
         st.session_state.perfil = puntua(

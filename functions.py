@@ -137,15 +137,25 @@ def give_song(profile, viewed, genre_preferences):
 
     generes_cand = df.loc[indices, 'track_genre'].values
 
-    # Triem el gènere amb probabilitat proporcional a la preferència
+    
+    # Triem un gènere combinant preferències i exploració
     generes = [g for g in genre_preferences if g in set(generes_cand)]
+
     pesos = np.array([genre_preferences[g] for g in generes])
-    pesos = np.clip(pesos, 0.05, 0.95)   # sempre queda una mica d'exploració
-    genere = np.random.choice(generes, p=pesos / pesos.sum())
+    pesos = np.clip(pesos, 0.05, 0.95)
+
+    # 50% preferències de l'usuari i 50% exploració
+    probabilitats = (
+        0.5 * (pesos / pesos.sum())
+        + 0.5 * (np.ones(len(generes)) / len(generes))
+    )
+
+    genere = np.random.choice(generes, p=probabilitats)
 
     # Dins del gènere, una de les 10 més properes
     sel = np.where(generes_cand == genere)[0][:10]
     return int(indices[np.random.choice(sel)])
+
 
 
 def new_genre_preferences():
