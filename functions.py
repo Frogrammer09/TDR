@@ -23,35 +23,31 @@ def initialize():
         'rock'
     ]
 
-    # Artistas que queremos excluir
-    artistas_excluidos = {
-        'gajendra verma',
-        'ap dhillon',
-        'mitraz',
-        'chani nattan',
-        'inderpal moga',
-        'pav dharia',
-        'gurinder gill',
-        'diljit dosanjh',
-        'badshah',
-        'nikhita gandhi',
-        'ankit tiwari',
-        'sachet tandon',
-        'harrdy sandhu',
-        'sidhu moose wala',
-        'armaan malik',
-        'vishal mishra'
+
+    # Artistas que SÍ queremos recomendar
+    artistas_permitidos = {
+        'the weeknd',
+        'billie eilish',
+        'taylor swift',
+        'justin bieber',
+        'olivia rodrigo',
+        'onerepublic',
+        'calvin harris',
+        'kate bush'
     }
 
-    # Eliminamos canciones de esos artistas
+    # Conservamos canciones donde participe al menos
+    # uno de los artistas permitidos
     df = df[
-        ~df['artists'].fillna('').str.lower().str.split(';').apply(
+        df['artists'].fillna('').str.lower().str.split(';').apply(
             lambda artistas: any(
-                artista.strip() in artistas_excluidos
+                artista.strip() in artistas_permitidos
                 for artista in artistas
             )
         )
     ].copy()
+
+
 
 
     df = df[df['track_genre'].isin(allowed_genres)].copy()
