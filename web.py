@@ -19,12 +19,10 @@ import streamlit.components.v1 as components
 
 #Funció que s'executa unicament el primer cop que es visita la web,
 #No cada cop que l'usuari interactua
-@st.cache_resource
-def carregar():
-    initialize()
-    return True
+import functions
 
-carregar()
+if not hasattr(functions, "df_norm"):
+    initialize()
 
 
 # Carpeta donde está guardado este archivo app.py
