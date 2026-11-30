@@ -11,6 +11,20 @@ def initialize():
     carpeta = os.path.dirname(os.path.abspath(__file__))
     df = pd.read_csv(os.path.join(carpeta, 'dataset.csv'))
 
+        # Artistes que apareixen en gèneres indis (els traurem després)
+    generes_indis = ['indian', 'pop-film']
+    artistes_indis = set(
+        a.strip().lower()
+        for llista in df.loc[df['track_genre'].isin(generes_indis), 'artists'].dropna()
+        for a in llista.split(';')
+    )
+
+    # Artistes indis que vols treure a mà (els de la teva taula)
+    artistes_indis |= {
+        'bilal saeed', 'darshan raval', 'arijit singh', 'tanishk bagchi',
+        'imran khan', 'arjun kanungo', 'king'
+    }
+
     # Generes musicals que volem recomanar
     allowed_genres = [
         'spanish',
@@ -32,6 +46,10 @@ def initialize():
     # Eliminem duplicats
     df['track_name'] = df['track_name'].str.strip().str.lower()
     df['artists'] = df['artists'].str.strip().str.lower()
+
+        df = df[~df['artists'].apply(
+        lambda x: any(a.strip() in artistes_indis for a in x.split(';'))
+    )].copy()
 
     df = df.drop_duplicates(
         subset=['track_name', 'artists']
