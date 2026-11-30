@@ -31,7 +31,6 @@ def initialize():
         'reggaeton',
         'pop',
         'latino',
-        'power-pop',
         'rock'
     ]
 
@@ -135,7 +134,6 @@ def new_genre_preferences():
         'reggaeton': 0.5,
         'pop': 0.5,
         'latino': 0.5,
-        'power-pop': 0.5,
         'rock': 0.5
     }
 
