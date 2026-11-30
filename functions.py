@@ -16,7 +16,11 @@ def initialize():
     # Generes musicals que volem recomanar
     allowed_genres = [
         'spanish',
-        'reggaeton'
+        'reggaeton',
+        'pop',
+        'latino',
+        'power-pop',
+        'rock'
     ]
 
 
