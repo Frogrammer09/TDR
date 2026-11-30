@@ -47,7 +47,7 @@ def initialize():
     df['track_name'] = df['track_name'].str.strip().str.lower()
     df['artists'] = df['artists'].str.strip().str.lower()
 
-        df = df[~df['artists'].apply(
+    df = df[~df['artists'].apply(
         lambda x: any(a.strip() in artistes_indis for a in x.split(';'))
     )].copy()
 
