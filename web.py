@@ -22,12 +22,11 @@ import streamlit.components.v1 as components
 #Funció que s'executa unicament el primer cop que es visita la web,
 #No cada cop que l'usuari interactua
 @st.cache_resource
-def carregar():
+def carregar(version):
     initialize()
     return True
 
-
-carregar()
+carregar("v2")
 
 
 
