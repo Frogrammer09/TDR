@@ -125,7 +125,11 @@ def give_song(profile, viewed, genre_preferences):
 def new_genre_preferences():
     return {
         'spanish': 0.5,
-        'reggaeton': 0.5
+        'reggaeton': 0.5,
+        'pop': 0.5,
+        'latino': 0.5,
+        'power-pop': 0.5,
+        'rock': 0.5
     }
 
 
