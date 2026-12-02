@@ -42,7 +42,7 @@ def initialize():
     df = df.dropna(subset=['track_name', 'artists', 'track_id'])
 
     # Filtrem cançons poc populars
-    df = df[df['popularity'] >= 70].copy()
+    df = df[df['popularity'] >= 50].copy()
 
     # Eliminem duplicats
     df['track_name'] = df['track_name'].astype(str).str.strip().str.lower()
