@@ -26,7 +26,7 @@ def initialize():
         'khan bhaini', 'karan randhawa', 'nira ishq', 'gurinder gill', 'gminxr', 'shinda kahlon',
         'chani nattan', 'shasings', 'dhibu ninan thomas', 'kapil kapilan', 'tanzeel khan',
         'aashna hegde', 'siddhu kumar', 'vineeth sreenivasan', 'sivaangi krishnakumar',
-        'dhibu ninan thomas'
+        'dhibu ninan thomas', 'navaan sandhu', 'tegi pannu', 'manni sandhu', 'yg', 'karan aujla'
 
     }
 
@@ -123,10 +123,10 @@ def give_song(profile, viewed, genre_preferences):
     # Triem el gènere amb probabilitat proporcional a la preferència
     generes = [g for g in genre_preferences if g in set(generes_cand)]
     pesos = np.array([genre_preferences[g] for g in generes])
-    pesos = np.clip(pesos, 0.05, 0.95)
+    pesos = np.clip(pesos, 0.01, 0.95)
     probabilitats = (
-        0.5 * (pesos / pesos.sum())
-        + 0.5 * (np.ones(len(generes)) / len(generes))
+        0.8 * (pesos / pesos.sum())
+        + 0.2 * (np.ones(len(generes)) / len(generes))
     )
     genere = np.random.choice(generes, p=probabilitats)
 
@@ -152,7 +152,7 @@ def puntua(profile, rating, song_idx, genre_preferences):
 
     # Actualitzem el perfil musical
     weight = (rating - 3) / 2
-    lr = 0.2 if weight > 0 else 0.1
+    lr = 0.2 if weight > 0 else 0.25
 
     user_vector = user_vector + lr * weight * (
         song_vector - user_vector
@@ -160,7 +160,7 @@ def puntua(profile, rating, song_idx, genre_preferences):
 
     # Actualitzem la preferència pel gènere
     genre = df.loc[song_idx, 'track_genre']
-    step = 0.12
+    step = 0.12 if weight > 0 else 0.2
 
     genre_preferences[genre] = float(
         np.clip(genre_preferences[genre] + step * weight, 0, 1)
