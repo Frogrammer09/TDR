@@ -23,7 +23,7 @@ def initialize():
     artistes_indis |= {
         'bilal saeed', 'darshan raval', 'arijit singh', 'tanishk bagchi',
         'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu', 'Kamal Khan', 
-        'Khan Bhaini', 'Karan Randhawa'
+        'Khan Bhaini', 'Karan Randhawa', 'nira ishq'
     }
 
     # Generes musicals que volem recomanar
@@ -41,7 +41,7 @@ def initialize():
     df = df.dropna(subset=['track_name', 'artists', 'track_id'])
 
     # Filtrem cançons poc populars
-    df = df[df['popularity'] >= 60].copy()
+    df = df[df['popularity'] >= 70].copy()
 
     # Eliminem duplicats
     df['track_name'] = df['track_name'].astype(str).str.strip().str.lower()
