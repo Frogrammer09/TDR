@@ -187,14 +187,14 @@ if st.session_state.pantalla == "inici":
             st.write(" 1. El programa et mostrarà cançons aleatòries.")
             st.write(" 2. Puntua les cançons de l'1 al 5.")
             st.write(" 3. Descobreix noves cançons al teu gust!")
-            st.write(" 4. Fes un formulari de 2min per dir-nos com t'ha anat.")
+            st.write(" 4. Fes un formulari de 2min per enregistrar els teus resultats.")
             st.write("")
 
         with st.expander("¿Cómo funciona? (ESP)"):
                     st.write(" 1. El programa te mostrará canciones aleatorias.")
                     st.write(" 2. Puntúa las canciones del 1 al 5.")
                     st.write(" 3. ¡Descubre nuevas canciones a tu gusto!")
-                    st.write(" 4. Haz un formulario de 2min para decirnos cómo te ha ido.")
+                    st.write(" 4. Haz un formulario de 2min para registrar tus resultados.")
                     st.write("")
             
         # Espai per centrar el botó
@@ -311,7 +311,10 @@ elif st.session_state.pantalla =="finalitzar":
     st.write("Hem analitzat les teves dades, aquí tens una llista amb 10 cançons que et podrien agradar!")
 
     with st.expander("Veure recomanacions"):
-        st.dataframe(print_data(st.session_state.perfil), use_container_width=True)
+        st.dataframe(print_data(st.session_state.perfil, st.session_state.vistes), use_container_width=True)
+
+    st.markdown("<h3 style='text-align:center;'>Important!!!</h3>", unsafe_allow_html=True)
+    st.write("No oblidis fer el formulari perquè s'enregistrin els resultats!! Només seràn 2min.")
 
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:

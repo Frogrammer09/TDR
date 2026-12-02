@@ -27,6 +27,7 @@ def initialize():
         'chani nattan', 'shasings', 'dhibu ninan thomas', 'kapil kapilan', 'tanzeel khan',
         'aashna hegde', 'siddhu kumar', 'vineeth sreenivasan', 'sivaangi krishnakumar',
         'dhibu ninan thomas'
+
     }
 
     # Generes musicals que volem recomanar
@@ -168,19 +169,24 @@ def puntua(profile, rating, song_idx, genre_preferences):
     return np.clip(user_vector, 0, 1).tolist()
 
 
-def print_data(profile):
-    #Agafem les 10 cançons més properes
-    distances, indices = nbrs.kneighbors(np.array(profile).reshape(1, -1), n_neighbors=10)
+def print_data(profile, viewed=()):
+    # Les 10 cançons més properes que no s'han valorat
+    distances, indices = nbrs.kneighbors(
+        np.array(profile).reshape(1, -1), n_neighbors=len(df)
+    )
+    indices, distances = indices[0], distances[0]
+    mask = ~np.isin(indices, list(viewed))
+    indices, distances = indices[mask][:10], distances[mask][:10]
+
     files = []
-    for i, idx in enumerate(indices[0]):
+    for i, idx in enumerate(indices):
         files.append({
-            "Cançó": str(df.loc[idx, 'track_name']),
+            "Cançó": df.loc[idx, 'track_name'],
             "Artista": df.loc[idx, 'artists'],
             "Gènere": df.loc[idx, 'track_genre'],
-            "Similitud": f"{1 - distances[0][i] / np.sqrt(len(features)):.2%}",
+            "Similitud": f"{1 - distances[i] / np.sqrt(len(features)):.2%}",
         })
     return pd.DataFrame(files)
-
 
 def get_spotify_link(idx):
     return f"https://open.spotify.com/intl-es/track/{df.loc[idx, 'track_id']}"
