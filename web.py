@@ -166,7 +166,7 @@ if "pantalla" not in st.session_state:
 
 
 st.title("Recomanador de cançons amb Machine Learning​")
-st.markdown("<h3 style='text-align:center;'>Descobreix el teu gust musical en minuts i valora la teva experiència</h3>", unsafe_allow_html=True)
+
 
 
 # PANTALLA 1: INICIO
@@ -179,12 +179,21 @@ if st.session_state.pantalla == "inici":
         st.write("")
         st.write("")
 
+        st.markdown("<h3 style='text-align:center;'>Descobreix el teu gust musical en minuts i valora la teva experiència</h3>", unsafe_allow_html=True)
+
         with st.expander("Com funciona?"):
-            st.write(" 1. El programa et mostrarà una cançó aleatòria.")
-            st.write(" 2. Puntua la cançó.")
+            st.write(" 1. El programa et mostrarà cançons aleatòries.")
+            st.write(" 2. Puntua les cançons de l'1 al 5.")
             st.write(" 3. Descobreix noves cançons al teu gust!")
             st.write(" 4. Fes un formulari de 2min per dir-nos com t'ha anat.")
             st.write("")
+
+        with st.expander("¿Cómo funciona? (ESP)"):
+                    st.write(" 1. El programa te mostrará una canciones aleatorias.")
+                    st.write(" 2. Puntúa las canciones del 1 al 5.")
+                    st.write(" 3. ¡Descubre nuevas canciones a tu gusto!")
+                    st.write(" 4. Haz un formulario de 2min para decirnos cómo te ha ido.")
+                    st.write("")
             
         # Espai per centrar el botó
         st.markdown(
@@ -245,13 +254,15 @@ elif st.session_state.pantalla == "Puntua":
     components.iframe(get_embed_link(idx), height=152)
 
     with st.expander("No es reprodueix?"):
-        st.write("Per si de cas, asegura't de prémer el botó del triangle.")
-        st.write("Si encara no surt res, aquest és l'enllaç de la cançó mostrada (Spotify):", get_spotify_link(idx))
+        st.write("Assegura't de prémer el botó del triangle.")
+        st.write("Si encara no s'escolta, aquest és l'enllaç de la cançó mostrada (Spotify):", get_spotify_link(idx))
         st.write("Si el problema persisteix, si us plau, refresca pàgina.")
 
     rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
 
-    if st.button("Enviar valoració"):
+    st.write("Puntua segons les vibres, tot i que no coneixis la cançó!")
+
+    if st.button("Següent cançó"):
         st.session_state.perfil = puntua(
             st.session_state.perfil,
             rating,
@@ -288,7 +299,9 @@ elif st.session_state.pantalla == "Puntua":
 elif st.session_state.pantalla =="finalitzar":
     st.title("Gràcies per la teva col·laboració!")
 
-    with st.expander("Veure les teves dades"):
+    st.write("Hem analitzat les teves dades, aquí tens una llista amb 10 cançons que et podrien agradar!")
+
+    with st.expander("Veure recomanacions"):
         st.dataframe(print_data(st.session_state.perfil), use_container_width=True)
 
     col1, col2, col3 = st.columns([1, 2, 1])

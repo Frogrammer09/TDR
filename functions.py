@@ -22,7 +22,7 @@ def initialize():
     # Artistes indis que vols treure a mà (els de la teva taula)
     artistes_indis |= {
         'bilal saeed', 'darshan raval', 'arijit singh', 'tanishk bagchi',
-        'imran khan', 'arjun kanungo', 'king'
+        'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu'
     }
 
     # Generes musicals que volem recomanar
@@ -182,3 +182,4 @@ def get_spotify_link(idx):
 
 def get_embed_link(idx):
     return f"https://open.spotify.com/embed/track/{df.loc[idx, 'track_id']}"
+ 
