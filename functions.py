@@ -22,8 +22,9 @@ def initialize():
     # Artistes indis que vols treure a mà (els de la teva taula)
     artistes_indis |= {
         'bilal saeed', 'darshan raval', 'arijit singh', 'tanishk bagchi',
-        'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu', 'Kamal Khan', 
-        'Khan Bhaini', 'Karan Randhawa', 'nira ishq'
+        'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu', 'kamal khan', 
+        'Khan Bhaini', 'Karan Randhawa', 'nira ishq', 'gurinder gill', 'gminxr', 'shinda kahlon',
+        'chani nattan'
     }
 
     # Generes musicals que volem recomanar
@@ -91,6 +92,7 @@ def initialize():
     print(df['track_genre'].value_counts())
     print(df.columns.tolist())
     print(df['track_genre'].value_counts().head(30))
+    print(df[['track_name', 'artists']].head(10))
 
 
 def new_profile():
@@ -170,7 +172,7 @@ def print_data(profile):
     files = []
     for i, idx in enumerate(indices[0]):
         files.append({
-            "Cançó": df.loc[idx, 'track_name'],
+            "Cançó": str(df.loc[idx, 'track_name']),
             "Artista": df.loc[idx, 'artists'],
             "Gènere": df.loc[idx, 'track_genre'],
             "Similitud": f"{1 - distances[0][i] / np.sqrt(len(features)):.2%}",
