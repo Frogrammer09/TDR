@@ -199,7 +199,7 @@ if st.session_state.pantalla == "inici":
             
         # Espai per centrar el botó
         st.markdown(
-            "<h5 style='text-align:center;'>Durada aprox. 10 minuts</h5>",
+            "<h5 style='text-align:center;'>Durada aprox. 10 min</h5>",
             unsafe_allow_html=True
         )
 

@@ -23,8 +23,10 @@ def initialize():
     artistes_indis |= {
         'bilal saeed', 'darshan raval', 'arijit singh', 'tanishk bagchi',
         'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu', 'kamal khan', 
-        'Khan Bhaini', 'Karan Randhawa', 'nira ishq', 'gurinder gill', 'gminxr', 'shinda kahlon',
-        'chani nattan'
+        'khan bhaini', 'karan randhawa', 'nira ishq', 'gurinder gill', 'gminxr', 'shinda kahlon',
+        'chani nattan', 'shasings', 'dhibu ninan thomas', 'kapil kapilan', 'tanzeel khan',
+        'aashna hegde', 'siddhu kumar', 'vineeth sreenivasan', 'sivaangi krishnakumar',
+        'dhibu ninan thomas'
     }
 
     # Generes musicals que volem recomanar
@@ -42,7 +44,7 @@ def initialize():
     df = df.dropna(subset=['track_name', 'artists', 'track_id'])
 
     # Filtrem cançons poc populars
-    df = df[df['popularity'] >= 50].copy()
+    df = df[df['popularity'] >= 65].copy()
 
     # Eliminem duplicats
     df['track_name'] = df['track_name'].astype(str).str.strip().str.lower()
