@@ -181,6 +181,8 @@ if st.session_state.pantalla == "inici":
 
         st.markdown("<h3 style='text-align:center;'>Descobreix el teu gust musical en minuts i valora la teva experiència</h3>", unsafe_allow_html=True)
 
+        st.write("")
+
         with st.expander("Com funciona?"):
             st.write(" 1. El programa et mostrarà cançons aleatòries.")
             st.write(" 2. Puntua les cançons de l'1 al 5.")
@@ -189,7 +191,7 @@ if st.session_state.pantalla == "inici":
             st.write("")
 
         with st.expander("¿Cómo funciona? (ESP)"):
-                    st.write(" 1. El programa te mostrará una canciones aleatorias.")
+                    st.write(" 1. El programa te mostrará canciones aleatorias.")
                     st.write(" 2. Puntúa las canciones del 1 al 5.")
                     st.write(" 3. ¡Descubre nuevas canciones a tu gusto!")
                     st.write(" 4. Haz un formulario de 2min para decirnos cómo te ha ido.")
@@ -260,7 +262,7 @@ elif st.session_state.pantalla == "Puntua":
 
     rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
 
-    st.write("Puntua segons les vibres, tot i que no coneixis la cançó!")
+    st.write("(Puntua segons les vibres, tot i que no coneixis la cançó!)")
 
     if st.button("Següent cançó"):
         st.session_state.perfil = puntua(
@@ -289,9 +291,16 @@ elif st.session_state.pantalla == "Puntua":
 
         st.rerun()
 
-    if st.button("Finalitzar", disabled=(st.session_state.num_songs < 20)):
-        st.session_state.pantalla = "finalitzar"
-        st.rerun()
+    if st.button("Finalitzar"):
+        if st.session_state.num_songs < 20:
+            st.info("Has de puntuar mínim 20 cançons!", icon="🎵")
+        else:
+            st.session_state.pantalla = "finalitzar"
+            st.rerun()
+
+    # if st.button("Finalitzar", disabled=(st.session_state.num_songs < 20)):
+    #    st.session_state.pantalla = "finalitzar"
+    #    st.rerun()
 
 
 # PANTALLA 4: IMPRIMIR LES DADES I FORMULARI

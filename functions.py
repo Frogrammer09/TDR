@@ -22,7 +22,8 @@ def initialize():
     # Artistes indis que vols treure a mà (els de la teva taula)
     artistes_indis |= {
         'bilal saeed', 'darshan raval', 'arijit singh', 'tanishk bagchi',
-        'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu'
+        'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu', 'Kamal Khan', 
+        'Khan Bhaini', 'Karan Randhawa'
     }
 
     # Generes musicals que volem recomanar
@@ -43,8 +44,9 @@ def initialize():
     df = df[df['popularity'] >= 60].copy()
 
     # Eliminem duplicats
-    df['track_name'] = df['track_name'].str.strip().str.lower()
-    df['artists'] = df['artists'].str.strip().str.lower()
+    df['track_name'] = df['track_name'].astype(str).str.strip().str.lower()
+    df['artists'] = df['artists'].astype(str).str.strip().str.lower()
+    df = df[~df['track_name'].isin(['none', 'nan', 'null', ''])].copy()
 
     df = df[~df['artists'].apply(
         lambda x: any(a.strip() in artistes_indis for a in x.split(';'))
