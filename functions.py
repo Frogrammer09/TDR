@@ -26,7 +26,8 @@ def initialize():
         'khan bhaini', 'karan randhawa', 'nira ishq', 'gurinder gill', 'gminxr', 'shinda kahlon',
         'chani nattan', 'shasings', 'dhibu ninan thomas', 'kapil kapilan', 'tanzeel khan',
         'aashna hegde', 'siddhu kumar', 'vineeth sreenivasan', 'sivaangi krishnakumar',
-        'dhibu ninan thomas', 'navaan sandhu', 'tegi pannu', 'manni sandhu', 'yg', 'karan aujla'
+        'dhibu ninan thomas', 'navaan sandhu', 'tegi pannu', 'manni sandhu', 'yg', 'karan aujla',
+        'sidhu moose wala'
 
     }
 
