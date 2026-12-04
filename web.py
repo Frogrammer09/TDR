@@ -209,6 +209,8 @@ elif st.session_state.pantalla == "crear o accedir a l'usuari":
 
     nom_usuari = st.text_input("Introdueix el teu nom: (Aquesta dada no es guarda)")
 
+    st.write("Nota: Intenta puntuar sempre els extrems, o sigui, 1 i 5. D'aquesta manera es crearà un perfil més precís dels teus gustos.")
+
     if st.button("Començar"):
         if nom_usuari.strip() == "":
             st.error("Ha ha, molt graciós. Ara que tothom s'ha rigut, introdueix un nom d'usuari.", icon="🤨")
