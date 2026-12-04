@@ -243,7 +243,7 @@ elif st.session_state.pantalla == "Puntua":
     idx = st.session_state.canco_actual
 
     st.write(f"Benvingut/da, {st.session_state.nombre} 👋")
-    st.caption(f"Cançons restants:{39 - st.session_state.num_songs}")
+    st.caption(f"Cançons restants: {39 - st.session_state.num_songs}")
 
     #Crea un iframe amb la can
     components.iframe(get_embed_link(idx), height=152)
@@ -251,7 +251,7 @@ elif st.session_state.pantalla == "Puntua":
     with st.expander("No es reprodueix?"):
         st.write("Assegura't de prémer el botó del triangle.")
         st.write("Si encara no s'escolta, aquest és l'enllaç de la cançó mostrada (Spotify):", get_spotify_link(idx))
-        st.write("Si el problema persisteix, si us plau, refresca pàgina.")
+        st.write("Si el problema persisteix, NO REFRESQUIS PÀGINA, o se't perdràn les dades. Puntua amb un 3 i així la cançó no afectarà gaire els resultats.")
 
     rating = st.slider("Puntua la cançó:", 1, 5, 3, key=f"rating_{idx}")
 
