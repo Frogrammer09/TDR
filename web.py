@@ -189,13 +189,6 @@ if st.session_state.pantalla == "inici":
             st.write(" 3. Descobreix noves cançons al teu gust!")
             st.write(" 4. Fes un formulari de 2min per enregistrar els teus resultats.")
             st.write("")
-
-        with st.expander("¿Cómo funciona? (ESP)"):
-                    st.write(" 1. El programa te mostrará canciones aleatorias.")
-                    st.write(" 2. Puntúa las canciones del 1 al 5.")
-                    st.write(" 3. ¡Descubre nuevas canciones a tu gusto!")
-                    st.write(" 4. Haz un formulario de 2min para registrar tus resultados.")
-                    st.write("")
             
         # Espai per centrar el botó
         st.markdown(
@@ -250,7 +243,7 @@ elif st.session_state.pantalla == "Puntua":
     idx = st.session_state.canco_actual
 
     st.write(f"Benvingut/da, {st.session_state.nombre} 👋")
-    st.caption(f"Cançons valorades: {st.session_state.num_songs}")
+    st.caption(f"Cançons restants:{40 - st.session_state.num_songs}")
 
     #Crea un iframe amb la can
     components.iframe(get_embed_link(idx), height=152)
@@ -291,12 +284,17 @@ elif st.session_state.pantalla == "Puntua":
 
         st.rerun()
 
-    if st.button("Finalitzar"):
-        if st.session_state.num_songs < 20:
-            st.info("Has de puntuar mínim 20 cançons!", icon="🎵")
-        else:
-            st.session_state.pantalla = "finalitzar"
-            st.rerun()
+    if st.session_state.num_songs >= 40:
+        st.session_state.pantalla = "finalitzar"
+        st.rerun()
+
+
+    #if st.button("Finalitzar"):
+    #    if st.session_state.num_songs < 20:
+    #        st.info("Has de puntuar mínim 20 cançons!", icon="🎵")
+    #    else:
+    #        st.session_state.pantalla = "finalitzar"
+    #        st.rerun()
 
     # if st.button("Finalitzar", disabled=(st.session_state.num_songs < 20)):
     #    st.session_state.pantalla = "finalitzar"
