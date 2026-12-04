@@ -243,7 +243,7 @@ elif st.session_state.pantalla == "Puntua":
     idx = st.session_state.canco_actual
 
     st.write(f"Benvingut/da, {st.session_state.nombre} 👋")
-    st.caption(f"Cançons restants:{40 - st.session_state.num_songs}")
+    st.caption(f"Cançons restants:{39 - st.session_state.num_songs}")
 
     #Crea un iframe amb la can
     components.iframe(get_embed_link(idx), height=152)
