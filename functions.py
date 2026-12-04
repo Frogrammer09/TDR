@@ -184,6 +184,7 @@ def print_data(profile, viewed=()):
             "Cançó": df.loc[idx, 'track_name'],
             "Artista": df.loc[idx, 'artists'],
             "Gènere": df.loc[idx, 'track_genre'],
+            "Enllaç": df.loc[idx, get_spotify_link(idx)],
             "Similitud": f"{1 - distances[i] / np.sqrt(len(features)):.2%}",
         })
     return pd.DataFrame(files)
