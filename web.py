@@ -316,5 +316,5 @@ elif st.session_state.pantalla =="finalitzar":
 
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-            st.link_button("​El nostre formulari​", "https://forms.gle/h35tvjKxsFXRteHz9")
+            st.link_button("Formulari​", "https://forms.gle/h35tvjKxsFXRteHz9", use_container_width=True)
 
