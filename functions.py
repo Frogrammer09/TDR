@@ -11,7 +11,7 @@ def initialize():
     carpeta = os.path.dirname(os.path.abspath(__file__))
     df = pd.read_csv(os.path.join(carpeta, 'dataset.csv'))
 
-        # Artistes que apareixen en gèneres indis (els traurem després)
+    #Treure cançons indies
     generes_indis = ['indian', 'pop-film']
     artistes_indis = set(
         a.strip().lower()
@@ -19,7 +19,7 @@ def initialize():
         for a in llista.split(';')
     )
 
-    # Artistes indis que vols treure a mà (els de la teva taula)
+    #Artistes indis que volem treure
     artistes_indis |= {
         'bilal saeed', 'darshan raval', 'arijit singh', 'tanishk bagchi',
         'imran khan', 'arjun kanungo', 'king', 'maninder buttar', 'gur sidhu', 'kamal khan', 
@@ -30,7 +30,7 @@ def initialize():
 
     }
 
-    # Generes musicals que volem recomanar
+    #Generes musicals que si volem recomanar
     allowed_genres = [
         'spanish',
         'reggaeton',
@@ -44,10 +44,10 @@ def initialize():
     #Eliminem aquells que tenen alguna dada nula
     df = df.dropna(subset=['track_name', 'artists', 'track_id'])
 
-    # Filtrem cançons poc populars
+    #Filtrem cançons poc populars
     df = df[df['popularity'] >= 65].copy()
 
-    # Eliminem duplicats
+    #Eliminem duplicats
     df['track_name'] = df['track_name'].astype(str).str.strip().str.lower()
     df['artists'] = df['artists'].astype(str).str.strip().str.lower()
     df = df[~df['track_name'].isin(['none', 'nan', 'null', ''])].copy()
@@ -60,7 +60,7 @@ def initialize():
         subset=['track_name', 'artists']
     ).reset_index(drop=True)
 
-    # Característiques musicals
+    #Característiques musicals
     features = [
         'danceability',
         'energy',
@@ -73,7 +73,7 @@ def initialize():
         'loudness'
     ]
 
-    # Normalitzem les dades
+    #Normalitzem les dades
     df_norm = df.copy()
 
     for col in features:
@@ -85,7 +85,7 @@ def initialize():
         else:
             df_norm[col] = 0.0
 
-    # Creem el model KNN
+    #Creem el model KNN
     nbrs = NearestNeighbors(
         n_neighbors=min(10, len(df)),
         algorithm='auto',
@@ -112,7 +112,7 @@ def give_song(profile, viewed, genre_preferences):
     )
     distances, indices = distances[0], indices[0]
 
-    # Traiem les cançons ja vistes
+    #Treiem les cançons ja vistes
     mask = ~np.isin(indices, list(viewed))
     indices, distances = indices[mask], distances[mask]
     if len(indices) == 0:
@@ -120,7 +120,7 @@ def give_song(profile, viewed, genre_preferences):
 
     generes_cand = df.loc[indices, 'track_genre'].values
 
-    # Triem el gènere amb probabilitat proporcional a la preferència
+    #Triem el gènere amb probabilitat proporcional a la preferència
     generes = [g for g in genre_preferences if g in set(generes_cand)]
     pesos = np.array([genre_preferences[g] for g in generes])
     pesos = np.clip(pesos, 0.05, 0.95)
@@ -130,7 +130,7 @@ def give_song(profile, viewed, genre_preferences):
     )
     genere = np.random.choice(generes, p=probabilitats)
 
-    # Dins del gènere, una de les 10 més properes
+    #Dins del gènere, una de les 10 més properes
     sel = np.where(generes_cand == genere)[0][:20]
     return int(indices[np.random.choice(sel)])
 
@@ -150,7 +150,7 @@ def puntua(profile, rating, song_idx, genre_preferences):
     song_vector = df_norm.loc[song_idx, features].values
     user_vector = np.array(profile)
 
-    # Actualitzem el perfil musical
+    #Actualitzem el perfil musical
     weight = (rating - 3) / 2
     lr = 0.2 if weight > 0 else 0.1
 
@@ -158,7 +158,7 @@ def puntua(profile, rating, song_idx, genre_preferences):
         song_vector - user_vector
     )
 
-    # Actualitzem la preferència pel gènere
+    #Actualitzem la preferència pel gènere
     genre = df.loc[song_idx, 'track_genre']
     step = 0.12
 
@@ -170,7 +170,7 @@ def puntua(profile, rating, song_idx, genre_preferences):
 
 
 def print_data(profile, viewed=()):
-    # Les 10 cançons més properes que no s'han valorat
+    #Les 10 cançons més properes que no s'han valorat
     distances, indices = nbrs.kneighbors(
         np.array(profile).reshape(1, -1), n_neighbors=len(df)
     )

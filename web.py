@@ -9,42 +9,32 @@ import os
 import streamlit.components.v1 as components
 
 
-# Configuración de la página
+# Configuració de la página
 st.set_page_config(
     page_title="Descobreix cançons al teu gust",
     layout="centered"
 )
 
 import streamlit.components.v1 as components
+import functions
 
 #Funció que s'executa unicament el primer cop que es visita la web,
 #No cada cop que l'usuari interactua
-import functions
-
 if not hasattr(functions, "df_norm"):
     initialize()
 
 
-# Carpeta donde está guardado este archivo app.py
+#Carpeta actual
 CARPETA_APP = os.path.dirname(os.path.abspath(__file__))
 numSongs = 0
 nom_usuari = ""
 
 
-# Imagen de fondo
+#Imatge de fons
 ruta_fons = os.path.join(CARPETA_APP, "fondo.png")
 
 
-# ==================================================
-# FUNCIÓN PARA PONER LA IMAGEN DE FONDO
-# ==================================================
-
 def posar_fons(ruta_imatge):
-    """
-    Carga una imagen como fondo de la aplicación.
-    Si no encuentra la imagen, muestra un aviso
-    en lugar de detener el programa.
-    """
 
     if not os.path.isfile(ruta_imatge):
         st.warning(
@@ -56,7 +46,7 @@ def posar_fons(ruta_imatge):
         with open(ruta_imatge, "rb") as imatge:
             contingut = imatge.read()
 
-        # Detectar el formato real de la imagen
+        #Detectar el format de la imatge
         if contingut.startswith(b"\x89PNG\r\n\x1a\n"):
             format_imatge = "png"
         elif contingut.startswith(b"\xff\xd8\xff"):
@@ -90,7 +80,7 @@ def posar_fons(ruta_imatge):
         )
 
 
-# Posar totes les lletres en blanc
+#Posar totes les lletres en blanc
 st.markdown("""
 <style>
 
@@ -130,7 +120,7 @@ st.markdown("""
     color: #000000 !important;
 }
 
-/* Botó desactivat (Finalitzar abans de 20 cançons) */
+/* Botó desactivat */
 .stButton button:disabled {
     background-color: #535353 !important;
     opacity: 0.8 !important;
@@ -156,11 +146,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# Aplicar el fondo
+#Aplicar el fons
 posar_fons(ruta_fons)
 
 
-# Inicializar el estado de la aplicación
+#Inicialitzar l'aplicació
 if "pantalla" not in st.session_state:
     st.session_state.pantalla = "inici"
 
@@ -169,10 +159,10 @@ st.title("Recomanador de cançons amb Machine Learning​")
 
 
 
-# PANTALLA 1: INICIO
+#PANTALLA 1: INICI
 if st.session_state.pantalla == "inici":
 
-    # Centrar el botó
+    #Centrar el botó
     col1, col2, col3 = st.columns([1, 2, 1])
 
     with col2:
@@ -190,7 +180,7 @@ if st.session_state.pantalla == "inici":
             st.write(" 4. Fes un formulari de 2min per enregistrar els teus resultats.")
             st.write("")
             
-        # Espai per centrar el botó
+        #Espai per centrar el botó
         st.markdown(
             "<h5 style='text-align:center;'>Durada aprox. 10 min</h5>",
             unsafe_allow_html=True
@@ -201,7 +191,7 @@ if st.session_state.pantalla == "inici":
             st.rerun()
 
 
-# PANTALLA 2: REGISTRAR-SE
+#PANTALLA 2: REGISTRAR-SE
 elif st.session_state.pantalla == "crear o accedir a l'usuari":
 
     st.write("")
@@ -230,7 +220,7 @@ elif st.session_state.pantalla == "crear o accedir a l'usuari":
                 st.session_state.genre_preferences
             )
 
-            # Marquem la cançó com a vista immediatament
+            #Marquem la cançó com a vista immediatament
             if st.session_state.canco_actual is not None:
                 st.session_state.vistes.add(
                     st.session_state.canco_actual
@@ -240,14 +230,14 @@ elif st.session_state.pantalla == "crear o accedir a l'usuari":
             st.rerun()
 
 
-# PANTALLA 3: PUNTUAR
+#PANTALLA 3: PUNTUAR
 elif st.session_state.pantalla == "Puntua":
     idx = st.session_state.canco_actual
 
     st.write(f"Benvingut/da, {st.session_state.nombre} 👋")
     st.caption(f"Cançons restants: {39 - st.session_state.num_songs}")
 
-    #Crea un iframe amb la can
+    #Crea un iframe amb la cançó
     components.iframe(get_embed_link(idx), height=152)
 
     with st.expander("No es reprodueix?"):
@@ -269,14 +259,14 @@ elif st.session_state.pantalla == "Puntua":
 
         st.session_state.num_songs += 1
 
-        # Busquem una cançó que encara no s'hagi mostrat
+        #Busquem una cançó que encara no s'hagi mostrat
         st.session_state.canco_actual = give_song(
             st.session_state.perfil,
             st.session_state.vistes,
             st.session_state.genre_preferences
         )
 
-        # La marquem com a vista immediatament
+        #La marquem com a vista immediatament
         if st.session_state.canco_actual is not None:
             st.session_state.vistes.add(
                 st.session_state.canco_actual
@@ -291,19 +281,7 @@ elif st.session_state.pantalla == "Puntua":
         st.rerun()
 
 
-    #if st.button("Finalitzar"):
-    #    if st.session_state.num_songs < 20:
-    #        st.info("Has de puntuar mínim 20 cançons!", icon="🎵")
-    #    else:
-    #        st.session_state.pantalla = "finalitzar"
-    #        st.rerun()
-
-    # if st.button("Finalitzar", disabled=(st.session_state.num_songs < 20)):
-    #    st.session_state.pantalla = "finalitzar"
-    #    st.rerun()
-
-
-# PANTALLA 4: IMPRIMIR LES DADES I FORMULARI
+#PANTALLA 4: IMPRIMIR LES DADES I FORMULARI
 
 elif st.session_state.pantalla =="finalitzar":
     st.title("Gràcies per la teva col·laboració!")
@@ -319,4 +297,3 @@ elif st.session_state.pantalla =="finalitzar":
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
             st.link_button("Formulari​", "https://forms.gle/h35tvjKxsFXRteHz9", use_container_width=True)
-
