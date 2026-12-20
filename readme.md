@@ -2,7 +2,7 @@
 
 Aquest repositori conté el codi font i la base de dades del sistema de recomanació musical desenvolupat com a part pràctica del nsotre Treball de Recerca.
 
-## Prova l'aplicació en directe
+## Prova l'aplicació
 Pots interactuar amb el recomanador directament des del navegador sense instal·lar res:
     **[Obrir l'aplicació a Streamlit](https://recomanador-de-cancons.streamlit.app/)**
 
